@@ -6,7 +6,8 @@
 
 **California State University, Northridge**  
 ECE 528 — Robotics | Fall 2026  
-Jose Flores
+Jose Flores and Erendira Miranda
+
 
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-4-C51A4A?style=for-the-badge&logo=raspberrypi)
 ![C](https://img.shields.io/badge/Embedded-C-00599C?style=for-the-badge&logo=c)
