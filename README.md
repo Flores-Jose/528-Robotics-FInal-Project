@@ -154,8 +154,7 @@ The following tests are recommended for evaluating the integrated prototype. Res
 Add the specific libraries, model versions, datasheets, and other resources used in the project.
 
 ## Author
-
-**Jose Flores**  
+ 
 California State University, Northridge  
 ECE 528 — Robotics | Fall 2026
 
