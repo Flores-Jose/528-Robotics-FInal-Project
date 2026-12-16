@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+*.log
+raspberry-pi/models/*.pt
+raspberry-pi/runs/
+.DS_Store
+

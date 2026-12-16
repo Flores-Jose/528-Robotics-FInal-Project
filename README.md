@@ -128,7 +128,9 @@ The custom 3D-printed enclosure houses the electronic components and provides mo
 
 ## Repository Organization
 
-Planned directory structure; update to match the actual uploaded source files.
+The original planned directory structure is shown below. The implemented
+software baseline and its current directories are listed later in this README;
+CAD and project imagery have not yet been supplied.
 
 ```text
 528-Robotics-FInal-Project/
@@ -217,3 +219,49 @@ ECE 528 — Robotics | Fall 2026
 **Robotics for Humanitarian Assistance, Wildlife Support & Disaster Response**
 
 </div>
+
+## Implemented Repository Baseline
+
+The repository now includes a conservative, modular reference implementation.
+It is a development baseline, not a claim that the assembled robot or custom
+model has passed field validation.
+
+```text
+raspberry-pi/
+├── config/robot.example.yaml
+├── src/disaster_robot/       # Camera, YOLO, Here4, navigation, protocol, state machine
+├── tests/                    # Hardware-independent unit tests
+├── pyproject.toml
+└── requirements.txt
+ti-controller/
+├── include/                  # Board configuration and module interfaces
+├── src/                      # Motor, servo, UART, payload, and safety firmware
+└── targetConfigs/            # MSP432P401R/XDS110 target configuration
+docs/
+├── COMMUNICATION_PROTOCOL.md
+├── HARDWARE_CONFIGURATION.md
+└── TEST_PLAN.md
+```
+
+### Quick software-only check
+
+```bash
+cd raspberry-pi
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e '.[test]'
+pytest
+disaster-robot --config config/robot.example.yaml --mock --max-frames 20
+```
+
+The mock mode opens no camera, CAN, UART, motor, or servo device. For Raspberry
+Pi OS, install Picamera2 using the OS package and create the virtual environment
+with `--system-site-packages`; see `raspberry-pi/README.md`.
+
+### Safety and configuration status
+
+Payload delivery is disabled by default (`delivery.armed: false`). Before changing
+it, provide custom YOLO weights, set real waypoints, verify the Here4 CAN hardware
+and firmware bitrate, calibrate motor polarity and both servo limits, validate a
+heading source, and complete the documented supervised test plan. The Here4 is a
+DroneCAN device and cannot be connected directly to Raspberry Pi UART or bare GPIO.
